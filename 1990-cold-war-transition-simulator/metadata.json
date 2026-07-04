@@ -1,0 +1,6 @@
+{
+  "name": "1990 Cold War Transition Simulator",
+  "description": "An interactive grand strategy and political-economic simulation prototype exploring the privatization and transition of Eastern Europe in the 1990s.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

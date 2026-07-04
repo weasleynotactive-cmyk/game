@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-military-green-50: #f0fdf4;
+  --color-military-green-100: #dcfce7;
+  --color-military-green-500: #22c55e;
+  --color-military-green-600: #16a34a;
+  --color-military-green-900: #14532d;
+  --color-military-green-950: #052e16;
+}
+
+/* Custom Tactical Scanline Effect */
+.crt-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.crt-overlay::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 40;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+/* CRT Screen Flicker */
+@keyframes crt-flicker {
+  0% { opacity: 0.985; }
+  50% { opacity: 1; }
+  100% { opacity: 0.99; }
+}
+
+.crt-screen {
+  animation: crt-flicker 0.15s infinite;
+}
+
+/* Military Grid Overlay */
+.military-grid {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(34, 197, 94, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 197, 94, 0.04) 1px, transparent 1px);
+}
+
+.military-grid-amber {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(245, 158, 11, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 158, 11, 0.04) 1px, transparent 1px);
+}
+
+/* Phosphor Glows */
+.glow-text-green {
+  text-shadow: 0 0 4px rgba(34, 197, 94, 0.6), 0 0 12px rgba(34, 197, 94, 0.2);
+}
+
+.glow-text-amber {
+  text-shadow: 0 0 4px rgba(245, 158, 11, 0.6), 0 0 12px rgba(245, 158, 11, 0.2);
+}
+
+.glow-text-red {
+  text-shadow: 0 0 4px rgba(239, 68, 68, 0.6), 0 0 12px rgba(239, 68, 68, 0.2);
+}
+
+.glow-border-green {
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.15), inset 0 0 10px rgba(34, 197, 94, 0.05);
+}
+
+.glow-border-amber {
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.15), inset 0 0 10px rgba(245, 158, 11, 0.05);
+}
+
+.glow-border-red {
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.15), inset 0 0 10px rgba(239, 68, 68, 0.05);
+}
+
+/* Terminal blink animation */
+@keyframes terminal-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.blink-slow {
+  animation: terminal-blink 1.5s infinite;
+}
+
+.blink-fast {
+  animation: terminal-blink 0.5s infinite;
+}
+
+/* Radar Sweep Line effect */
+@keyframes radar-sweep {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.radar-sweep-line {
+  animation: radar-sweep 4s linear infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Custom styling for dials and inputs */
+input[type="range"]::-webkit-slider-thumb {
+  border: 2px solid #22c55e;
+  background: #09090b;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.8);
+}
